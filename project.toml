@@ -1,0 +1,31 @@
+[project]
+id = "price-query-system"
+name = "Price Query System"
+version = "0.1.0"
+
+# Cloud Native Buildpacks configuration
+[[build.buildpacks]]
+uri = "gcr.io/paketo-buildpacks/nodejs"
+
+[[build.buildpacks]]
+uri = "gcr.io/paketo-buildpacks/web-servers"
+
+[[build.env]]
+name = "BP_NODE_RUN_SCRIPTS"
+value = "build"
+
+[[build.env]]
+name = "BP_WEB_SERVER_ROOT"
+value = "dist"
+
+[[build.env]]
+name = "BP_WEB_SERVER"
+value = "nginx"
+
+# Optional: inject Vite envs at build time (set actual values via CLI/CI)
+# [[build.env]]
+# name = "VITE_SUPABASE_URL"
+# value = "https://<your-project>.supabase.co"
+# [[build.env]]
+# name = "VITE_SUPABASE_ANON_KEY"
+# value = "<anon-key>"
